@@ -70,6 +70,10 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
 .beth{transform-box:fill-box;transform-origin:50% 40%;animation:glow 3s ease-in-out infinite}
 @keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .scene{opacity:0;transition:opacity .8s}.scene.in{opacity:1}
+#wm1.trip{animation:trip 1.4s cubic-bezier(.5,0,.9,.6) forwards;transform-origin:366px 214px;transform-box:view-box}
+@keyframes trip{0%{transform:none}22%{transform:translateX(6px) rotate(-6deg)}38%{transform:translateX(10px) rotate(4deg)}100%{transform:translate(46px,6px) rotate(52deg)}}
+#wm1gift.fly{animation:fly 1.4s cubic-bezier(.3,.7,.6,1) forwards;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes fly{0%,30%{transform:none}100%{transform:translate(70px,-60px) rotate(220deg)}}
 .still *{animation:none!important;transition:none!important}
 .still .bow.in,.still .gtag.in{transform:none}
 .pack.wobble{animation:wob 2.4s ease-in-out infinite}
@@ -99,9 +103,9 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
     <ellipse cx="896" cy="182" rx="13" ry="6" fill="#FBF2E1"/>
     <g fill="none" stroke="#F2DAAC" stroke-width="2"><circle cx="845" cy="152" r="19"/><circle cx="955" cy="140" r="19"/><circle cx="903" cy="180" r="9"/></g>
     <g fill="#C9A05C">
-      <g class="bob" style="animation-delay:-.4s" transform="translate(-140 0)"><path d="M318 110 L326 96 L334 108 L342 96 L350 108 L358 96 L362 112 Z"/><circle cx="340" cy="126" r="13"/><path d="M326 140 L354 140 L366 214 L314 214 Z"/><rect x="362" y="150" width="20" height="18" rx="3" fill="#F2DAAC"/></g>
-      <g class="bob" style="animation-delay:-.9s" transform="translate(-90 0)"><path d="M488 106 L496 92 L504 104 L512 92 L520 104 L528 92 L532 108 Z"/><circle cx="510" cy="122" r="13"/><path d="M496 136 L524 136 L536 214 L484 214 Z"/><path d="M532 146 L552 146 L548 168 L536 168 Z" fill="#F2DAAC"/></g>
-      <g class="bob" style="animation-delay:-1.3s" transform="translate(-40 0)"><path d="M658 102 L666 88 L674 100 L682 88 L690 100 L698 88 L702 104 Z"/><circle cx="680" cy="118" r="13"/><path d="M666 132 L694 132 L706 214 L654 214 Z"/><ellipse cx="714" cy="152" rx="11" ry="13" fill="#F2DAAC"/></g>
+      <g transform="translate(-140 0)"><g class="bob" id="wm1" style="animation-delay:-.4s"><g id="wm1body"><path d="M318 110 L326 96 L334 108 L342 96 L350 108 L358 96 L362 112 Z"/><circle cx="340" cy="126" r="13"/><path d="M326 140 L354 140 L366 214 L314 214 Z"/></g><rect id="wm1gift" x="362" y="150" width="20" height="18" rx="3" fill="#F2DAAC"/></g></g>
+      <g transform="translate(-90 0)"><g class="bob" style="animation-delay:-.9s"><path d="M488 106 L496 92 L504 104 L512 92 L520 104 L528 92 L532 108 Z"/><circle cx="510" cy="122" r="13"/><path d="M496 136 L524 136 L536 214 L484 214 Z"/><path d="M532 146 L552 146 L548 168 L536 168 Z" fill="#F2DAAC"/></g></g>
+      <g transform="translate(-40 0)"><g class="bob" style="animation-delay:-1.3s"><path d="M658 102 L666 88 L674 100 L682 88 L690 100 L698 88 L702 104 Z"/><circle cx="680" cy="118" r="13"/><path d="M666 132 L694 132 L706 214 L654 214 Z"/><ellipse cx="714" cy="152" rx="11" ry="13" fill="#F2DAAC"/></g></g>
     </g>
   </svg>
 
@@ -194,8 +198,14 @@ function cycle(){
   at(12000,cycle);
 }
 addEventListener("message",function(e){if(e.data==="show")cycle()});
+var TR=[];
+function stumble(){TR.forEach(clearTimeout);TR=[];var w=document.getElementById("wm1"),g=document.getElementById("wm1gift");
+  w.classList.remove("trip");g.classList.remove("fly");w.classList.add("bob");void w.getBoundingClientRect();
+  TR.push(setTimeout(function(){w.classList.remove("bob");w.classList.add("trip");g.classList.add("fly")},19050));}
+addEventListener("message",function(e){if(e.data==="show")stumble()});
+
 document.fonts.ready.then(function(){var h=document.querySelector(".title"),fs=170;while(h.scrollWidth>1060&&fs>60){fs-=2;h.style.fontSize=fs+"px"}
  if(/still/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches){$("s").classList.add("still");["scene","tray","trayf"].forEach(function(i){$(i).classList.add("in")});nodes.forEach(function(n){n.classList.add("in")});return}
- cycle()});
+ cycle();stumble()});
 </script>
 </body></html>
