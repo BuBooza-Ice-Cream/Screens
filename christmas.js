@@ -252,7 +252,7 @@ Wall.prototype.layoutText=function(){
   const add=(txt,cx,y,size,maxw,hang)=>{c.font=size+'px BBGumners';const ink=()=>{const m=c.measureText(txt);return[m.actualBoundingBoxLeft,m.actualBoundingBoxRight]};c.textAlign='left';let b=ink();if(b[0]+b[1]>maxw){size*=maxw/(b[0]+b[1]);c.font=size+'px BBGumners';b=ink()}
     const x=cx-(b[1]-b[0])/2;for(let i=0;i<txt.length;i++){const ax=c.measureText(txt.slice(0,i)).width,aw=c.measureText(txt[i]).width;if(txt[i]!==' ')L.push({ch:txt[i],x:x+ax+aw/2,y:y,size:size,w:aw,hang:hang})}return size};
   const save=c.getTransform();c.setTransform(1,0,0,1,0,0);
-  add('Merry',960,655,600,1500);add('Christmas',2880,655,600,1640);
+  const same=add('Christmas',2880,655,600,1640);add('Merry',960,655,same,1500);
   add('From The',5115,272,130,620);add('BuBooza',4800,520,275,1560);add('Family',4800,784,180,1500);
   c.setTransform(save);
   for(const q of L){const pad=q.size*.5,cw=q.w+pad*2,ch=q.size*2;if(q.x+cw/2<this.x0-60||q.x-cw/2>this.x0+this.w+60)continue;
