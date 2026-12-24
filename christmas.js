@@ -146,7 +146,7 @@ function santa(c,P,o){
   shape(c,body,P.sleigh);
   if(!S){curve(c,'M-350 -156 C-292 -150 -282 -92 -240 -46 C-178 22 20 -2 130 16 C196 24 252 22 284 -14 C308 -46 330 -78 374 -80',11,P.gold);
     curve(c,'M-300 40 C-280 70 -262 84 -240 92 C-200 104 150 104 214 78',7,P.gold);
-    c.fillStyle=P.cream;c.font='76px BBGumners';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('BuBooza',-26,72)}
+    c.fillStyle=P.cream;c.font='46px BBGumners';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('BuBooza',-20,66)}
   // cone arm
   const h=handAt(o),el=[lerp(130,140,s),lerp(-60,-210,s)];
   c.save();c.translate(0,b*.6);
@@ -166,7 +166,7 @@ const MOON=[2880,365];
 const passA=s=>[s-200,470-150*sin(clamp(s/5960,0,1)*Math.PI)+34*sin(s/330)];             // left to right
 const LOOPR=290,passL=s=>{const a=5960-MOON[0];if(s<a)return[5960-s,MOON[1]+LOOPR+26*sin((a-s)/300)*Math.min(1,(a-s)/300)];  // right to left, looping the moon
   const c=TAU*LOOPR;if(s<a+c){const q=(s-a)/LOOPR;return[MOON[0]-sin(q)*LOOPR,MOON[1]+cos(q)*LOOPR]}s-=a+c;return[MOON[0]-s,MOON[1]+LOOPR-s*.13]};
-const passE=s=>[s-200,176+14*sin(s/300)];
+const passE=s=>[s-200,122+10*sin(s/300)];
 function team(c,P,path,s,k,dir,t,o,view){ // whole team follows the path, element by element
   const at=d=>{const a=path(d),b=path(d+6);return[a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0])]};
   const off=[0,640,1090,1540,1990],pos=off.map(q=>at(s+q*k)); // sleigh is at s
@@ -252,10 +252,8 @@ Wall.prototype.layoutText=function(){
   const add=(txt,cx,y,size,maxw,hang)=>{c.font=size+'px BBGumners';const ink=()=>{const m=c.measureText(txt);return[m.actualBoundingBoxLeft,m.actualBoundingBoxRight]};c.textAlign='left';let b=ink();if(b[0]+b[1]>maxw){size*=maxw/(b[0]+b[1]);c.font=size+'px BBGumners';b=ink()}
     const x=cx-(b[1]-b[0])/2;for(let i=0;i<txt.length;i++){const ax=c.measureText(txt.slice(0,i)).width,aw=c.measureText(txt[i]).width;if(txt[i]!==' ')L.push({ch:txt[i],x:x+ax+aw/2,y:y,size:size,w:aw,hang:hang})}return size};
   const save=c.getTransform();c.setTransform(1,0,0,1,0,0);
-  if(night){ // one line running across all three screens; no letter sits on a join
-    const size=Math.min.apply(0,['Merry','Chri','stmas'].map(q=>{c.font='100px BBGumners';c.textAlign='left';const m=c.measureText(q);return 1560/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)*100}));
-    const sz=Math.min(size,560);add('Merry',960,655,sz,9999);add('Chri',2880,655,sz,9999);add('stmas',4800,655,sz,9999);
-  }else{add('Merry',960,760,560,1660,1);add('Christmas',2880,720,560,1780,1);add('from the',4800,262,150,1500);add('BuBooza',4800,590,310,1700);add('Family',4800,850,210,1500)}
+  add('Merry',960,655,600,1500);add('Christmas',2880,655,600,1640);
+  add('From The',5115,272,130,620);add('BuBooza',4800,520,275,1560);add('Family',4800,784,180,1500);
   c.setTransform(save);
   for(const q of L){const pad=q.size*.5,cw=q.w+pad*2,ch=q.size*2;if(q.x+cw/2<this.x0-60||q.x-cw/2>this.x0+this.w+60)continue;
     const cv=mk(cw*k,ch*k),g=cv.getContext('2d');g.scale(k,k);g.font=q.size+'px BBGumners';g.textAlign='center';g.textBaseline='alphabetic';const X=cw/2,Y=q.size*1.4;
@@ -263,7 +261,7 @@ Wall.prototype.layoutText=function(){
     g.fillStyle=P.letter;g.fillText(q.ch,X,Y);
     if(night||q.hang||q.size>300){const o=mk(cw*k,ch*k),h=o.getContext('2d');h.scale(k,k);h.font=g.font;h.textAlign='center';h.fillText(q.ch,X,Y);h.globalCompositeOperation='source-in';
       const m=mk(cw*k,ch*k),e=m.getContext('2d');e.scale(k,k);const n=Math.round(q.w/6);
-      for(let i=0;i<n;i++){const z=rnd(i+q.x);e.save();e.translate(X-q.w/2+rnd(i*3+q.x)*q.w,Y-q.size*.72+z*z*q.size*.62);e.rotate(i*1.7);e.fillStyle=night?(i%4===0?RED:i%2?P.pistSh:P.pist):CR;e.fillRect(-9,-5,18,10);e.restore()}
+      for(let i=0;i<n;i++){const z=rnd(i+q.x);e.save();e.translate(X-q.w/2+rnd(i*3+q.x)*q.w,Y-q.size*.72+z*z*q.size*.62);e.rotate(i*1.7);const z2=Math.min(1,q.size/360);e.scale(z2,z2);e.fillStyle=night?(i%4===0?RED:i%2?P.pistSh:P.pist):CR;e.fillRect(-9,-5,18,10);e.restore()}
       h.drawImage(m,0,0,cw,ch);g.drawImage(o,0,0,cw,ch)}
     q.cv=cv;q.cw=cw;q.chh=ch}
 };
@@ -288,14 +286,14 @@ Wall.prototype.draw=function(time){
   // silhouettes: first flight
   if(t>.5&&t<13){const s=(t-1)*640-760;team(c,S,passA,s,.37,1,t,{cone:true},v)}
   // silhouettes: the chase, right to left, round the moon
-  lay(this.near,560+up*620+dip*60+msg*200);const sy=560+up*620+dip*60-msg*50;lay(this.snow,sy);this.plop(c,P,t,sy,v);
+  lay(this.near,560+up*620+dip*60+msg*200);const sy=560+up*620+dip*60-50*(t>30?io(p01(t,42.6,44.6)):1-io(p01(t,11.4,12.4)));lay(this.snow,sy);this.plop(c,P,t,sy,v);
   if(t>34.5&&t<44.5){const s=(t-35.4)*1130;team(c,S,passL,s-1500,.3,-1,t,{shock:1},v);
   }
   // close-up
   if(t>12.6&&t<33.5)this.close(c,P,t,v);
   // message
   if(t>43.5||t<.05){this.message(c,P,t,v,msg)}
-  flakes(c,P,t,v,night);
+  flakes(c,P,t,v,night);this.notes(c,P,t,v);
 };
 function cloud(c,x,y,k,col){c.save();c.translate(x,y);c.scale(k,k);c.fillStyle=col;c.beginPath();c.arc(-120,0,50,0,TAU);c.arc(-50,-34,70,0,TAU);c.arc(50,-26,62,0,TAU);c.arc(126,4,46,0,TAU);c.rect(-120,0,246,50);c.fill();c.restore()}
 function flakes(c,P,t,v,night){for(let i=0;i<190;i++){const n=1+Math.floor(rnd(i)*4)+3,z=rnd(i+11),x=((rnd(i+300)*W+60*sin(t/LOOP*TAU*(2+i%4)+i))%W+W)%W,y=((rnd(i+600)*1140+t/LOOP*1140*n)%1140)-30;if(x<v[0]-20||x>v[1]+20)continue;
@@ -321,9 +319,9 @@ Wall.prototype.close=function(c,P,t,v){
     santa(c,P,{t:t,lick:L,chew:chew,messy:t>17.4&&t<30,shock:shock,gust:gust,cone:true,empty:t>=FLY,tip:tip,shake:shake,lookx:dx/q,looky:dy/q});c.restore()}
   for(const b of balls){if(!b||b.held&&t<FLY||b.x<v[0]-90||b.x>v[1]+90)continue;c.save();c.translate(b.x,b.y);c.scale(k*(1+(b.sq||0)*.22),k*(1-(b.sq||0)*.25));c.rotate(b.r||TIP);ball(c,P,b.b,0,0);c.restore()}
   if(t>20.9&&t<29.2)for(let i=0;i<5;i++)wind(c,-300+(t-20.9-i*1.05)*3100,v,120,940,.85);
-  bubble(c,P,1550,235,'Mmm… booza!',t,17.5,20.6,v);
-  bubble(c,P,1560,300,'My booza!',t,24,26.4,v);
-  bubble(c,P,1560,300,'Come back!',t,26.8,29.4,v);
+  bubble(c,P,'Mmm… booza!',t,17.5,20.6,v);
+  bubble(c,P,'My booza!',t,24,26.4,v);
+  bubble(c,P,'Come back!',t,26.8,29.4,v);
 };
 // the three scoops drop out of the sky and land in the snow, one per screen
 Wall.prototype.plop=function(c,P,t,snowY,v){[[1640,35.6,2],[3560,36.3,1],[4440,37,0]].forEach(q=>{const u=t-q[1],x=q[0],land=snowY+385;if(u<0||t>59.6)return;
@@ -332,22 +330,24 @@ Wall.prototype.plop=function(c,P,t,snowY,v){[[1640,35.6,2],[3560,36.3,1],[4440,3
   if(sink>0||e>0)this.snowLip(c,P,x,land+52+0*sink);
   if(e>0&&e<.7)for(let i=0;i<12;i++){const a=Math.PI+(i+.5)/12*Math.PI,d=e*330;ell(c,x+cos(a)*d*1.2,land+30+sin(a)*d+e*e*460,13*(1-e/.7),13*(1-e/.7),P.snow)}})};
 Wall.prototype.snowLip=function(c,P,x,y){c.fillStyle=P.snow;c.beginPath();c.ellipse(x,y+26,150,34,0,0,TAU);c.fill();c.fillRect(x-60,y+26,120,120)};
-function bubble(c,P,x,y,txt,t,a,b,v){if(t<a||t>b||x<v[0]-500||x>v[1]+500)return;const s=back(p01(t,a,a+.35))*(1-inn(p01(t,b-.25,b)));if(s<=0)return;
-  c.save();c.translate(x-210,y+70);c.scale(s,s);c.rotate(sin(t*3)*.015);c.translate(210,-70);c.font='68px BBKollektif';const w=c.measureText(txt).width/2+52,h=68,r=60;
-  c.beginPath();c.moveTo(-w+r,-h);c.lineTo(w-r,-h);c.arcTo(w,-h,w,0,r);c.arcTo(w,h,w-r,h,r);c.lineTo(-w+130,h);c.lineTo(-w+30,h+62);c.lineTo(-w+66,h);c.arcTo(-w,h,-w,0,r);c.arcTo(-w,-h,-w+r,-h,r);c.closePath();
-  c.fillStyle='#FFF7E6';c.fill();c.strokeStyle=RED;c.lineWidth=8;c.stroke();c.fillStyle=RED;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,0,4);c.restore()}
+function bubble(c,P,txt,t,a,b,v){const x=1085,y=150,tx=1078,ty=338;if(t<a||t>b||x>v[1]||x+800<v[0])return;const s=back(p01(t,a,a+.35))*(1-inn(p01(t,b-.25,b)));if(s<=0)return;
+  c.save();c.translate(tx,ty);c.scale(s,s);c.rotate(sin(t*3)*.01);c.translate(x-tx,y-ty);c.font='72px BBKollektif';const w=c.measureText(txt).width+100,h=66,r=58,X=tx-x,Y=ty-y;
+  c.beginPath();c.moveTo(r,-h);c.lineTo(w-r,-h);c.arcTo(w,-h,w,0,r);c.arcTo(w,h,w-r,h,r);c.lineTo(112,h);c.quadraticCurveTo(62,h+50,X,Y);c.quadraticCurveTo(22,h+46,42,h-6);c.arcTo(0,h-14,0,0,r);c.arcTo(0,-h,r,-h,r);c.closePath();
+  c.fillStyle='#FFF7E6';c.fill();c.strokeStyle=RED;c.lineWidth=8;c.lineJoin='round';c.stroke();c.fillStyle=RED;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,4);c.restore()}
 
+const NOTES=['See you again on 26 December from 11am','We’ll close on 31 December at 5pm','and reopen on 2 January from 11am'];
+Wall.prototype.notes=function(c,P,t,v){NOTES.forEach((txt,i)=>{const x=960+i*1920,a=48.2+i*.35;if(x<v[0]||x>v[1]||(t>12.2&&t<a))return;
+  const s=t>30?Math.min(1.03,back(p01(t,a,a+.5))):1-inn(p01(t,11.2,11.8));if(s<=0)return;c.save();c.translate(x,1034);c.scale(s,s);c.font='76px BBKollektif';const w=c.measureText(txt).width;if(w>1640)c.font=76*1640/w+'px BBKollektif';
+  c.fillStyle=P.sub;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(txt,0,0);c.restore()})};
 Wall.prototype.message=function(c,P,t,v){
   const front=-300+(t-43.8)*1500,born=x=>43.8+(x+300)/1500;
+  // Santa comes back past with a fresh one
+  if(t>50.2)team(c,P,passE,(t-50.4)*860-700,.21,1,t,{cone:true},v);
   this.letters.forEach((q,i)=>{if(!q.cv)return;const b=born(q.x)+.05,a=p01(t,b,b+.6);if(a<=0)return;
     const g=p01(t,57.9+(i%5)*.07,58.5+(i%5)*.07),s=Math.min(1.06,back(a))*(1-inn(g));if(s<=0)return;
     c.save();c.translate(q.x,q.y-q.size*.3+sin(t*2.2+i*.8)*8);c.rotate(sin(t*2.2+i*.8)*.018+(1-a)*-.5);c.scale(s,s);c.drawImage(q.cv,-q.cw/2,-q.size*1.1,q.cw,q.chh);c.restore();
     const e=t-b;if(e<.7)for(let n=0;n<9;n++){const z=n/9*TAU+i,d=60+e*300;ell(c,q.x+cos(z)*d,q.y-q.size*.3+sin(z)*d,11*(1-e/.7),11*(1-e/.7),P.snow)}});
-  const line=(txt,x,y,sz,a,f)=>{if(x<v[0]-900||x>v[1]+900)return;const s=Math.min(1.03,back(p01(t,a,a+.5)))*(1-inn(p01(t,57.5,58.2)));if(s<=0)return;c.save();c.translate(x,y);c.scale(s,s);c.font=sz+'px '+(f||'BBGumners');c.fillStyle=P.sub;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(txt,0,0);c.restore()};
-  line('Kel sene w ento bkheir',960,1018,72,48.4,'BBKollektif');line('from the BuBooza Family',2880,1022,96,48.8);line('See you on 26 December',4800,1018,72,49.2,'BBKollektif');
   if(t<50)for(let i=0;i<2;i++)wind(c,front-i*700,v,150,820,.8);
-  // Santa comes back past with a fresh one
-  if(t>50.2)team(c,P,passE,(t-50.4)*860-700,.26,1,t,{cone:true},v);
 };
 window.XmasWall={Wall:Wall,LOOP:LOOP,
   fonts:()=>document.fonts?Promise.all([document.fonts.load('80px BBGumners','Merry'),document.fonts.load('80px BBKollektif','Hey')]).catch(()=>{}):Promise.resolve()};
