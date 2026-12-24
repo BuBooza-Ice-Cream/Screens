@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuBooza Christmas wall</title>
+<style>@font-face{font-family:BBGumners;src:url(fonts/black-gumners-bold.woff)}@font-face{font-family:BBKollektif;src:url(fonts/kollektif-bold.ttf)}
+html,body{margin:0;height:100%;background:#7E141F;overflow:hidden;cursor:none}canvas{position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- ?s=1|2|3 (left, middle, right)  &preview=1 keeps it on outside the closing hours -->
+<script src="christmas-gate.js"></script><script src="christmas.js"></script><script>
+(function(){
+var q=function(k,d){var m=location.search.match(new RegExp('[?&]'+k+'=([^&]*)'));return m?m[1]:d};
+var s=Math.min(3,Math.max(1,+q('s','1')||1)),cv=document.getElementById('c'),off=0,wall;
+// Line this TV's clock up with GitHub's so all three screens are on the same frame.
+// The server only reports whole seconds, so narrow the range over several requests.
+function sync(){var lo=-1e15,hi=1e15,n=0;
+  function one(){var t0=Date.now(),x=new XMLHttpRequest();x.open('HEAD','robots.txt?t='+t0+'-'+n);x.timeout=5000;
+    x.onload=function(){var t1=Date.now(),d=Date.parse(x.getResponseHeader('Date')||'');if(d&&x.status===200){var a=d-t1,b=d+1000-t0;if(Math.max(lo,a)<=Math.min(hi,b)){lo=Math.max(lo,a);hi=Math.min(hi,b)}}next()};
+    x.onerror=x.ontimeout=next;x.send()}
+  function next(){if(++n<14){var wait=60;if(hi<1e14){var mid=(lo+hi)/2;wait=((1000-(Date.now()+mid)%1000)%1000)-40;if(wait<20)wait+=1000}setTimeout(one,wait)}
+    else if(hi<1e14)off=(lo+hi)/2}
+  one()}
+XmasWall.fonts().then(function(){
+  wall=new XmasWall.Wall(cv,'night',(s-1)*1920,1920);
+  var last=0,slow=0,cnt=0;
+  function frame(now){requestAnimationFrame(frame);var dt=now-last;if(dt<30)return;last=now; // about 30fps, easy on the TV
+    wall.draw((Date.now()+off)/1000);
+    if(dt<1000){cnt++;if(dt>58)slow++}
+    if(cnt>=150){if(slow>75&&cv.width>960){var w=cv.width===1920?1280:960;cv.width=w;cv.height=w*9/16;wall.build()}cnt=slow=0}} // slower TV: drop resolution, keep it smooth
+  requestAnimationFrame(frame);sync();setInterval(sync,1800000);
+});
+if(!q('preview',''))setInterval(function(){if(!XMAS.on())location.replace(XMAS.home[s-1])},2000);
+})();
+</script></body></html>
