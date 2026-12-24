@@ -3,7 +3,7 @@
 html,body{margin:0;height:100%;background:#7E141F;overflow:hidden;cursor:none}canvas{position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;display:block}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <!-- ?s=1|2|3 (left, middle, right)  &preview=1 keeps it on outside the closing hours -->
-<script src="christmas-gate.js"></script><script src="christmas.js"></script><script>
+<script src="christmas-gate.js?v=3"></script><script src="christmas.js?v=3"></script><script>
 (function(){
 var q=function(k,d){var m=location.search.match(new RegExp('[?&]'+k+'=([^&]*)'));return m?m[1]:d};
 var s=Math.min(3,Math.max(1,+q('s','1')||1)),cv=document.getElementById('c'),off=0,wall;
@@ -25,6 +25,6 @@ XmasWall.fonts().then(function(){
     if(cnt>=150){if(slow>75&&cv.width>960){var w=cv.width===1920?1280:960;cv.width=w;cv.height=w*9/16;wall.build()}cnt=slow=0}} // slower TV: drop resolution, keep it smooth
   requestAnimationFrame(frame);sync();setInterval(sync,1800000);
 });
-if(!q('preview',''))setInterval(function(){if(!XMAS.on())location.replace(XMAS.home[s-1])},2000);
+if(!q('preview',''))setInterval(function(){if(XMAS.done())location.replace(XMAS.home[s-1])},2000);
 })();
 </script></body></html>
