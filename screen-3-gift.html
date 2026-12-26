@@ -40,6 +40,7 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
 .spark.in{animation:burst 1s ease-out .55s both}
 @keyframes burst{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 .all.out{transition:opacity .5s;opacity:0}
+.all.reset,.all.reset *{transition:none!important}
 
 .allergen{position:absolute;left:32px;top:964px;width:1856px;height:54px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 22px/1.2 var(--body);background:var(--bar);color:#fff;white-space:nowrap}
 
@@ -187,10 +188,10 @@ var T=[],$=function(i){return document.getElementById(i)};
 function at(ms,f){T.push(setTimeout(f,ms))}
 function cycle(){
   T.forEach(clearTimeout);T=[];
-  var all=$("all");all.classList.remove("out");
+  var all=$("all");all.classList.add("reset");all.classList.remove("out");
   ["scene","tray","trayf","pack"].forEach(function(i){$(i).classList.remove("in","wobble")});
   sp.classList.remove("in");nodes.forEach(function(n){n.classList.remove("in")});
-  void all.getBoundingClientRect();
+  void all.getBoundingClientRect();all.classList.remove("reset");
   at(200,function(){$("scene").classList.add("in")});
   at(900,function(){$("tray").classList.add("in");$("trayf").classList.add("in")});
   nodes.forEach(function(n,i){at(1600+i*750,function(){n.classList.add("in")})});

@@ -40,6 +40,7 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
 .spark.in{animation:burst 1s ease-out .55s both}
 @keyframes burst{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 .all.out{transition:opacity .5s;opacity:0}
+.all.reset,.all.reset *{transition:none!important}
 
 .allergen{position:absolute;left:32px;top:964px;width:1856px;height:54px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 22px/1.2 var(--body);background:var(--bar);color:#fff;white-space:nowrap}
 </style></head><body>
@@ -132,9 +133,9 @@ S.forEach(function(s,i){
 var all=document.getElementById("all"),tower=document.getElementById("tower"),cone=document.getElementById("cone");
 function at(ms,f){setTimeout(f,ms)}
 function cycle(){
-  all.classList.remove("out");tower.classList.remove("wobble");cone.classList.remove("in");
+  all.classList.add("reset");all.classList.remove("out");tower.classList.remove("wobble");cone.classList.remove("in");
   nodes.forEach(function(n){n.g.classList.remove("in");n.t.classList.remove("in");if(n.sp)n.sp.classList.remove("in")});
-  void all.getBoundingClientRect();
+  void all.getBoundingClientRect();all.classList.remove("reset");
   at(300,function(){cone.classList.add("in")});
   nodes.forEach(function(n,i){at(900+i*1250,function(){n.g.classList.add("in");n.t.classList.add("in");if(n.sp)n.sp.classList.add("in")})});
   at(5300,function(){tower.classList.add("wobble")});
