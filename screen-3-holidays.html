@@ -9,14 +9,14 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
 .frame{position:absolute;left:30px;top:30px;width:1856px;height:1016px;border:2px solid var(--gold);background:var(--bg)}
 .title{position:absolute;left:88px;top:132px;font-family:var(--display);font-weight:400;font-size:140px;line-height:1.1;margin:0;white-space:nowrap;color:#fff}
 .kick{position:absolute;left:90px;top:372px;font:700 42px/1 var(--body);letter-spacing:.04em;color:var(--kick);margin:0;text-transform:uppercase}
-.other{position:absolute;right:92px;top:372px;font:700 42px/1 var(--body);margin:0;color:#fff;white-space:nowrap}
+.other{position:absolute;left:90px;top:372px;font:700 42px/1 var(--body);margin:0;color:#fff;white-space:nowrap}
 .other b{color:var(--kick)}
 .deco{position:absolute;left:1180px;top:32px;width:650px;height:320px;overflow:visible}
 .tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
 .sw{animation:sw 4s ease-in-out infinite;transform-box:view-box}
 @keyframes sw{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
-.tiles{position:absolute;left:90px;top:446px;width:1740px;height:460px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.tiles{position:absolute;left:410px;top:446px;width:1100px;height:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
 .t{background:var(--cream);color:var(--dark);border-radius:200px 200px 28px 28px;display:flex;flex-direction:column;align-items:center;padding-top:86px;box-sizing:border-box;text-align:center}
 .occ{font:700 38px/1 var(--body);margin:0;white-space:nowrap}
 .date{font:700 92px/1 var(--body);color:var(--red);margin:20px 0 12px;white-space:nowrap}
@@ -63,12 +63,9 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
  </g>
 </svg>
 
-<p class="kick">Kel sene w ento bkheir</p>
 <p class="other">Every other day <b>11am–11pm</b></p>
 
 <div class="tiles">
- <div class="t"><p class="occ">Christmas Eve</p><p class="date">24 Dec</p><p class="day">Thursday</p><div class="stamp open">11am–5pm</div></div>
- <div class="t"><p class="occ">Christmas Day</p><p class="date">25 Dec</p><p class="day">Friday</p><div class="stamp shut">Closed</div></div>
  <div class="t"><p class="occ">New Year's Eve</p><p class="date">31 Dec</p><p class="day">Thursday</p><div class="stamp open">11am–5pm</div></div>
  <div class="t"><p class="occ">New Year's Day</p><p class="date">1 Jan</p><p class="day">Friday</p><div class="stamp shut">Closed</div></div>
 </div>
