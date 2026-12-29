@@ -1,1 +1,60 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuBooza Screen 1</title><style>html,body{margin:0;height:100%;background:#6b0f12;overflow:hidden}img{width:100vw;height:100vh;object-fit:cover;display:block}</style></head><body><script src="christmas-gate.js?v=3"></script><script>XMAS.gate(1)</script><img id="m" alt=""><script>document.getElementById("m").src="canva-screen-1.png?v="+Math.floor(Date.now()/600000);setTimeout(function(){location.reload()},600000)</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuBooza Screen 1</title>
+<style>
+@font-face{font-family:"Black Gumners";src:url("fonts/black-gumners-bold.woff") format("woff");font-display:block}
+@font-face{font-family:"Kollektif";src:url("fonts/kollektif.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"Kollektif";src:url("fonts/kollektif-bold.ttf") format("truetype");font-weight:700;font-display:block}
+:root{--outer:#30090F;--gold:#A27A48;--bg:#670D11;--kick:#C9A05C;--bar:#27060B;--cream:#F2DAAC;--milk:#FDF7EA;--display:"Black Gumners",Impact,sans-serif;--body:"Kollektif",system-ui,sans-serif}
+html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:none}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:var(--milk);font-family:var(--body)}
+.stage p{margin:0;white-space:nowrap}
+.frame{position:absolute;left:30px;top:30px;width:1856px;height:1016px;border:2px solid var(--gold);background:var(--bg)}
+.menu{position:absolute;left:86px;top:90px;width:724px;height:824px;display:flex;flex-direction:column;justify-content:center}
+.head{font-weight:700;font-size:54px;line-height:1.1;color:var(--milk);text-transform:uppercase;margin-bottom:96px!important}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.name{font-size:62px;line-height:1.1;color:var(--milk)}
+.price{font-weight:700;font-size:78px;line-height:1.1;color:var(--kick)}
+.sub{font-weight:700;font-size:38px;line-height:1.2;color:var(--kick);margin-top:10px!important}
+.rule{height:8px;background:#89402B;margin:30px 0 64px}
+.rule:last-child{margin-bottom:0}
+
+.arch{position:absolute;left:863px;top:90px;width:976px;height:824px;border-radius:290px 290px 0 0;overflow:hidden;background:#3c0509}
+.arch video,.arch img{position:absolute;inset:0;width:976px;height:824px;display:block}
+.stk{position:absolute;left:640px;top:66px;width:270px;height:270px;color:#7E141F;font-weight:700;text-align:center;opacity:0;transform:rotate(-30deg) scale(.4);transition:transform .45s cubic-bezier(.34,1.5,.6,1),opacity .2s}
+.stk.on{opacity:1;transform:rotate(-9deg) scale(1)}
+.stk svg{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
+.stk path{fill:#F2DAAC}.stk circle{fill:none;stroke:#A31D2B;stroke-width:2.5}
+.stk span{position:absolute;left:0;width:270px;top:58px;font-size:44px;line-height:1}.stk b{position:absolute;left:0;width:270px;top:99px;font-size:108px;line-height:1;color:#A31D2B}
+.allergen{position:absolute;z-index:9;left:32px;top:938px;width:1856px;height:80px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 24px/1.2 var(--body);background:var(--bar);color:#F4E7CE;white-space:nowrap}
+</style></head><body>
+<script src="christmas-gate.js?v=3"></script><script>XMAS.gate(1)</script>
+<div class="stage" id="s">
+  <div class="frame"></div>
+
+  <div class="menu">
+    <p class="head">Taste today’s flavours!</p>
+    <div class="row"><p class="name">Cup or Cone</p><p class="price">$10</p></div>
+    <p class="sub">Select up to 4 flavours</p><div class="rule"></div>
+    <div class="row"><p class="name">Take-Away 500mL</p><p class="price">$25</p></div>
+    <p class="sub">Select up to 4 flavours</p><div class="rule"></div>
+  </div>
+
+  <div class="arch">
+    <img src="spin/screen-1-still.jpg" alt="">
+    <video id="v" muted autoplay loop playsinline preload="auto"></video>
+    <div class="stk" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
+    <div class="stk" id="k25"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>500mL</span><b>$25</b></div>
+  </div>
+
+  <div class="allergen">Our products may contain or come into contact with milk, eggs, tree nuts (incl. pistachio, almond), peanuts, gluten and soy. Please tell staff about any allergies before ordering.</div>
+</div>
+<script>
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),s=document.getElementById("s");s.style.transform="scale("+k+")";s.style.left=(innerWidth-1920*k)/2+"px";s.style.top=(innerHeight-1080*k)/2+"px"}addEventListener("resize",fit);fit();
+// The take-away tub is on screen between these seconds of the video; the rest of the time it is a cone or a cup.
+var TUB=[29.45,37.95],v=document.getElementById("v"),now=-1;
+function on(id,y){var e=document.getElementById(id);e.className=e.className.replace(" on","")+(y?" on":"")}
+// While the video is buffering or can't play, leave the sticker as it is so it never flickers.
+function tick(){var k=now;if(v.readyState>=2&&!v.seeking&&!v.error)k=v.currentTime>=TUB[0]&&v.currentTime<TUB[1]?1:0;else if(now<0||v.error)k=0;if(k===now)return;now=k;on("k10",!k);on("k25",k)}
+v.muted=true;v.onerror=function(){v.style.display="none"};v.src="spin/screen-1-spin.mp4?v=5";
+setInterval(function(){tick();if(v.paused&&!v.error){var p=v.play();if(p&&p.catch)p.catch(function(){})}},80);
+setTimeout(function(){location.reload()},600000);
+</script></body></html>

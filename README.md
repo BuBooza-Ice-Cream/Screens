@@ -9,3 +9,7 @@ In-store menu screens, shown on the TVs through Fugo (Web Page app).
 | Right – Screen 3 (promos) | `…/#promo` |
 
 To change text or prices, edit `index.html` (sections `t-menu-ice`, `t-menu-more`, `t-promo`) and commit. TVs pick it up within 30 minutes.
+
+## Screen 1
+
+`screen-1.html`: prices and allergy line are live text in the page. The spinning ice creams are `spin/screen-1-spin.mp4`; `TUB` in the page is when the take-away tub shows, which swaps the $10 sticker for $25. The old still board is `canva-screen-1.png`.
