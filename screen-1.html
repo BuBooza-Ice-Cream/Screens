@@ -19,8 +19,6 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 
 .arch{position:absolute;left:863px;top:90px;width:976px;height:824px;border-radius:290px 290px 0 0;overflow:hidden;background:#3c0509}
 .arch img{position:absolute;left:0;top:0;width:976px;height:824px;display:block;visibility:hidden}
-.arch canvas{position:absolute;left:0;top:0;width:976px;height:824px;visibility:hidden}
-#info{position:absolute;left:86px;top:884px;z-index:20;font:400 20px/1.3 monospace;color:#A27A48;white-space:nowrap}
 .stk{position:absolute;left:640px;top:66px;width:270px;height:270px;color:#7E141F;font-weight:700;text-align:center;transform:rotate(-9deg);visibility:hidden}
 .arch .on{visibility:visible}
 #beat{position:absolute;left:0;top:0;width:2px;height:2px;background:#30090F}
@@ -53,7 +51,6 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
     <img src="slides/tub-2.jpg?v=2" alt="">
     <img src="slides/tub-3.jpg?v=2" alt="">
     <img src="slides/tub-4.jpg?v=2" alt="">
-    <canvas id="c" width="976" height="824"></canvas>
     <div class="stk on" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
     <div class="stk" id="k25"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>500mL</span><b>$25</b></div>
   </div>
@@ -62,45 +59,19 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 </div>
 <script>
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),s=document.getElementById("s");s.style.transform="scale("+k+")";s.style.left=(innerWidth-1920*k)/2+"px";s.style.top=(innerHeight-1080*k)/2+"px"}addEventListener("resize",fit);fit();
-// Moving version: no video and no CSS fades. The spin is drawn on a canvas, one small photo at a time.
-// It times itself. If the TV can't draw a spin smoothly twice in a row, it drops back to instant cuts by itself.
-// Add ?test to the address to show the speed readout.
-var HOLD=[2.8,2.8,2.8,2.8,5.5,4.5,1.7,1.7,1.7,3],TUB=6,STEPS=12,MS=85;   // 12 steps x 85ms = a one-second spin
-var SPIN={0:0,1:1,2:2,3:3,4:4,5:5,9:6};                                     // leaving photo n uses this set of spin pictures
-var $=function(i){return document.getElementById(i)},im=[].slice.call(document.querySelectorAll(".arch img")),c=$("c"),g=c.getContext("2d",{alpha:false}),k10=$("k10"),k25=$("k25"),beat=$("beat");
-var ua=(navigator.userAgent.match(/Android [\d.]+/)||[""])[0]+" "+(navigator.userAgent.match(/Chrome\/\d+/)||[""])[0];
-var cur=0,born=Date.now(),blobs={},ready=null,bad=0,cuts=false,test=true,log=[];
-if(test){var d=document.createElement("div");d.id="info";$("s").appendChild(d);d.textContent="Loading"}
-function say(s){if(!test)return;log.push(s);if(log.length>1)log.shift();d.textContent="";log.forEach(function(x){d.appendChild(document.createTextNode(x));d.appendChild(document.createElement("br"))})}
-function photo(n){cur=n;im.forEach(function(e,i){e.className=i===n?"on":""});c.style.visibility="hidden";sticker(n)}
-function sticker(n){k10.className="stk"+(n<TUB?" on":"");k25.className="stk"+(n<TUB?"":" on")}
-function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})}
-function free(){if(ready)ready.pics.forEach(function(p){p.close&&p.close()});ready=null}
-// Unpack the next spin's pictures while the photo is standing still.
-function prep(n){var s=SPIN[n];if(cuts||s===undefined||!blobs[s]||!window.createImageBitmap)return;
-  Promise.all(blobs[s].map(function(b){return createImageBitmap(b)})).then(function(p){if(cur===n)ready={n:n,pics:p};else p.forEach(function(x){x.close()})}).catch(function(){})}
-function hold(){setTimeout(next,HOLD[cur]*1000);prep(cur)}
+// Seconds each photo stays up, in the same order as the photos above.
+// Instant cuts only: this TV stops drawing partway through fades and video.
+var HOLD=[3.4,3.4,3.4,3.4,6,4.5,1.7,1.7,1.7,3.2],TUB=6; // photos from number TUB on are the take-away tub ($25 sticker)
+var im=[].slice.call(document.querySelectorAll(".arch img")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),beat=document.getElementById("beat"),cur=0,born=Date.now();
 function next(){
-  if(cur===im.length-1&&Date.now()-born>600000){location.reload();return}
-  var to=(cur+1)%im.length;
-  if(!ready||ready.n!==cur||cuts){photo(to);hold();return}
-  var pics=ready.pics,t0=performance.now(),last=-1,drawn=0,gap=0,prev=t0,half=false,done=false;
-  g.drawImage(im[cur],0,0);g.drawImage(pics[0],0,200);c.style.visibility="visible";
-  function step(){
-    if(done)return;var t=performance.now(),i=Math.floor((t-t0)/MS);
-    if(i>=STEPS){done=true;photo(to);gap=Math.max(gap,t-prev);
-      var ok=drawn>=STEPS*.7&&gap<MS*3;bad=ok?0:bad+1;say(ua+" | spin "+drawn+"/"+STEPS+" steps, longest wait "+Math.round(gap)+"ms "+(ok?"OK":"SLOW"));
-      if(bad>=2){cuts=true;say("Too slow: using instant cuts")}
-      free();hold();return}
-    if(i!==last){last=i;drawn++;gap=Math.max(gap,t-prev);prev=t;g.drawImage(pics[i],0,200);if(!half&&i>=STEPS/2){half=true;sticker(to)}}
-    requestAnimationFrame(step)}
-  requestAnimationFrame(step);
-  setTimeout(function(){if(!done){done=true;bad++;if(bad>=2)cuts=true;say("spin stalled");photo(to);free();hold()}},MS*STEPS+2500);
+  if(cur===im.length-1&&Date.now()-born>600000){location.reload();return} // pick up changes every 10 minutes, at the end of a loop
+  cur=(cur+1)%im.length;
+  im.forEach(function(e,i){e.className=i===cur?"on":""});
+  k10.className="stk"+(cur<TUB?" on":"");k25.className="stk"+(cur<TUB?"":" on");
+  setTimeout(next,HOLD[cur]*1000);
 }
+// An unseen 2px dot in the dark border changes 4 times a second, so the TV keeps redrawing and can't hold on to an old picture.
 var b=0;setInterval(function(){b=!b;beat.style.background=b?"#31090F":"#30090F"},250);
-say(navigator.userAgent.replace(/^.*?\((.*?)\).*?(Chrome\/[\d]+)?.*$/,"$1 ")+((navigator.userAgent.match(/Chrome\/\d+/)||[""])[0])+" "+innerWidth+"x"+innerHeight);
-Promise.all(im.map(function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){
-  hold();
-  [0,1,2,3,4,5,6].reduce(function(p,s){return p.then(function(){var a=[];for(var i=0;i<STEPS;i++)a.push(get("spin/"+s+"-"+i+".jpg?v=1"));return Promise.all(a).then(function(x){blobs[s]=x;if(!ready)prep(cur)}).catch(function(){say("spin "+s+" did not load")})})},Promise.resolve());
-});
+// Wait until every photo is ready before the first change.
+Promise.all(im.map(function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){setTimeout(next,HOLD[0]*1000)});
 </script></body></html>
