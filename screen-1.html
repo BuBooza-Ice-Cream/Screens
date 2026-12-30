@@ -17,11 +17,21 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 .rule{height:8px;background:#89402B;margin:30px 0 64px}
 .rule:last-child{margin-bottom:0}
 
-.arch{position:absolute;left:863px;top:90px;width:976px;height:824px;border-radius:290px 290px 0 0;overflow:hidden;background:#3c0509}
-.arch img{position:absolute;left:0;top:0;width:976px;height:824px;display:block;visibility:hidden}
+/* Products are small cut-outs over a still picture of the arch.
+   KEEP SOMETHING MOVING: the products sway and the sticker wobbles the whole time. When this TV's page sits still, the next movement freezes partway. */
+.show,.it,.bg{position:absolute;left:0;top:0;width:976px;height:824px;display:block}
+.show{left:863px;top:90px}
+.p{position:absolute;opacity:0}.p img{display:block;width:100%;height:100%;will-change:transform}
+.on .p{opacity:1;animation:grow .8s ease-out both}
+.off .p{animation:shrink .3s ease-in both;animation-delay:0s!important}
+.cut .p{opacity:1;animation:none}
+.sway{animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes wob{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(-7deg)}}
+@keyframes grow{0%{opacity:0;transform:scale(.55)}45%{opacity:1}60%{transform:scale(1.05)}80%{transform:scale(.985)}100%{opacity:1;transform:scale(1)}}
+@keyframes shrink{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.82)}}
 .stk{position:absolute;left:640px;top:66px;width:270px;height:270px;color:#7E141F;font-weight:700;text-align:center;transform:rotate(-9deg);visibility:hidden}
-.arch .on{visibility:visible}
-#beat{position:absolute;left:0;top:0;width:2px;height:2px;background:#30090F}
+.stk{animation:wob 2.4s ease-in-out infinite}.stk.on{visibility:visible}
 .stk svg{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
 .stk path{fill:#F2DAAC}.stk circle{fill:none;stroke:#A31D2B;stroke-width:2.5}
 .stk span{position:absolute;left:0;width:270px;top:58px;font-size:44px;line-height:1}.stk b{position:absolute;left:0;width:270px;top:99px;font-size:108px;line-height:1;color:#A31D2B}
@@ -29,7 +39,6 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 </style></head><body>
 <script src="christmas-gate.js?v=3"></script><script>XMAS.gate(1)</script>
 <div class="stage" id="s">
-  <div id="beat"></div>
   <div class="frame"></div>
 
   <div class="menu">
@@ -40,17 +49,18 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
     <p class="sub">Select up to 4 flavours</p><div class="rule"></div>
   </div>
 
-  <div class="arch">
-    <img class="on" src="slides/kashta-cone.jpg?v=2" alt="">
-    <img src="slides/cone-2.jpg?v=2" alt="">
-    <img src="slides/cone-3.jpg?v=2" alt="">
-    <img src="slides/cone-4.jpg?v=2" alt="">
-    <img src="slides/cones.jpg?v=2" alt="">
-    <img src="slides/kashta-cup.jpg?v=2" alt="">
-    <img src="slides/tub-1.jpg?v=2" alt="">
-    <img src="slides/tub-2.jpg?v=2" alt="">
-    <img src="slides/tub-3.jpg?v=2" alt="">
-    <img src="slides/tub-4.jpg?v=2" alt="">
+  <div class="show">
+    <img class="bg" src="pop/arch.jpg" alt="">
+    <div class="it on"><div class="p" style="left:375px;top:216px;width:267px;height:608px;transform-origin:113px 556px;animation-delay:0.00s"><img class=sway style="transform-origin:113px 556px;animation-delay:-0.0s" src="pop/kashta-cone.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:348px;top:240px;width:301px;height:584px;transform-origin:140px 532px;animation-delay:0.00s"><img class=sway style="transform-origin:140px 532px;animation-delay:-0.0s" src="pop/cone-2.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:354px;top:240px;width:295px;height:584px;transform-origin:134px 532px;animation-delay:0.00s"><img class=sway style="transform-origin:134px 532px;animation-delay:-0.0s" src="pop/cone-3.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:348px;top:240px;width:309px;height:584px;transform-origin:140px 532px;animation-delay:0.00s"><img class=sway style="transform-origin:140px 532px;animation-delay:-0.0s" src="pop/cone-4.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:43px;top:336px;width:224px;height:488px;transform-origin:91px 436px;animation-delay:0.00s"><img class=sway style="transform-origin:91px 436px;animation-delay:-0.0s" src="pop/line-1.webp" alt=""></div><div class="p" style="left:260px;top:355px;width:243px;height:469px;transform-origin:110px 417px;animation-delay:0.12s"><img class=sway style="transform-origin:110px 417px;animation-delay:-0.5s" src="pop/line-2.webp" alt=""></div><div class="p" style="left:500px;top:355px;width:239px;height:469px;transform-origin:106px 417px;animation-delay:0.24s"><img class=sway style="transform-origin:106px 417px;animation-delay:-1.0s" src="pop/line-3.webp" alt=""></div><div class="p" style="left:732px;top:355px;width:244px;height:469px;transform-origin:110px 417px;animation-delay:0.36s"><img class=sway style="transform-origin:110px 417px;animation-delay:-1.4s" src="pop/line-4.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:313px;top:340px;width:394px;height:484px;transform-origin:175px 432px;animation-delay:0.00s"><img class=sway style="transform-origin:175px 432px;animation-delay:-0.0s" src="pop/kashta-cup.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-1.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-2.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-3.webp" alt=""></div></div>
+    <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-4.webp" alt=""></div></div>
     <div class="stk on" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
     <div class="stk" id="k25"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>500mL</span><b>$25</b></div>
   </div>
@@ -59,19 +69,17 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 </div>
 <script>
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),s=document.getElementById("s");s.style.transform="scale("+k+")";s.style.left=(innerWidth-1920*k)/2+"px";s.style.top=(innerHeight-1080*k)/2+"px"}addEventListener("resize",fit);fit();
-// Seconds each photo stays up, in the same order as the photos above.
-// Instant cuts only: this TV stops drawing partway through fades and video.
-var HOLD=[3.4,3.4,3.4,3.4,6,4.5,1.7,1.7,1.7,3.2],TUB=6; // photos from number TUB on are the take-away tub ($25 sticker)
-var im=[].slice.call(document.querySelectorAll(".arch img")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),beat=document.getElementById("beat"),cur=0,born=Date.now();
+// Seconds each product stays up, in the same order as above.
+var HOLD=[3.6,3.6,3.6,3.6,6.2,4.6,2.2,1.7,1.7,3.2],TUB=6; // items from number TUB on are the take-away tub ($25 sticker)
+var it=[].slice.call(document.querySelectorAll(".it")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),cur=0,born=Date.now();
 function next(){
-  if(cur===im.length-1&&Date.now()-born>600000){location.reload();return} // pick up changes every 10 minutes, at the end of a loop
-  cur=(cur+1)%im.length;
-  im.forEach(function(e,i){e.className=i===cur?"on":""});
-  k10.className="stk"+(cur<TUB?" on":"");k25.className="stk"+(cur<TUB?"":" on");
-  setTimeout(next,HOLD[cur]*1000);
+  if(cur===it.length-1&&Date.now()-born>600000){location.reload();return} // pick up changes every 10 minutes, at the end of a loop
+  var was=cur;cur=(cur+1)%it.length;setTimeout(next,HOLD[cur]*1000);
+  if(cur>TUB){it[was].className="it";it[cur].className="it cut";return} // the tub stays still, only the flavours change
+  it[was].className="it off";
+  // the old one is gone before the new one grows, so two never overlap
+  setTimeout(function(){it[was].className="it";it[cur].className="it on";k10.className="stk"+(cur<TUB?" on":"");k25.className="stk"+(cur<TUB?"":" on")},300);
 }
-// An unseen 2px dot in the dark border changes 4 times a second, so the TV keeps redrawing and can't hold on to an old picture.
-var b=0;setInterval(function(){b=!b;beat.style.background=b?"#31090F":"#30090F"},250);
-// Wait until every photo is ready before the first change.
-Promise.all(im.map(function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){setTimeout(next,HOLD[0]*1000)});
+// Wait until every picture is ready before the first change.
+Promise.all([].map.call(document.images,function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){setTimeout(next,HOLD[0]*1000)});
 </script></body></html>
