@@ -12,4 +12,4 @@ To change text or prices, edit `index.html` (sections `t-menu-ice`, `t-menu-more
 
 ## Screen 1
 
-`screen-1.html`: prices and allergy line are live text in the page. The spinning ice creams are `spin/screen-1-spin.mp4`; `TUB` in the page is when the take-away tub shows, which swaps the $10 sticker for $25. The old still board is `canva-screen-1.png`.
+`screen-1.html`: prices, stickers and allergy line are live text. The photos are in `slides/` and fade from one to the next; `HOLD` in the page is how long each stays up. (A spinning video was tried first and froze on the TV.) The old still board is `canva-screen-1.png`.

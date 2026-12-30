@@ -18,9 +18,12 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 .rule:last-child{margin-bottom:0}
 
 .arch{position:absolute;left:863px;top:90px;width:976px;height:824px;border-radius:290px 290px 0 0;overflow:hidden;background:#3c0509}
-.arch video,.arch img{position:absolute;inset:0;width:976px;height:824px;display:block}
-.stk{position:absolute;left:640px;top:66px;width:270px;height:270px;color:#7E141F;font-weight:700;text-align:center;opacity:0;transform:rotate(-30deg) scale(.4);transition:transform .45s cubic-bezier(.34,1.5,.6,1),opacity .2s}
-.stk.on{opacity:1;transform:rotate(-9deg) scale(1)}
+.arch img{position:absolute;left:0;top:0;width:976px;height:824px;display:block;opacity:0;z-index:0}
+.arch img.under{opacity:1;z-index:1}
+.arch img.top{opacity:1;z-index:2;transition:opacity .6s linear}
+.arch img.quick{transition-duration:.15s}
+.stk{position:absolute;z-index:3;left:640px;top:66px;width:270px;height:270px;color:#7E141F;font-weight:700;text-align:center;opacity:0;transform:rotate(-9deg);transition:opacity .6s linear}
+.stk.on{opacity:1}
 .stk svg{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
 .stk path{fill:#F2DAAC}.stk circle{fill:none;stroke:#A31D2B;stroke-width:2.5}
 .stk span{position:absolute;left:0;width:270px;top:58px;font-size:44px;line-height:1}.stk b{position:absolute;left:0;width:270px;top:99px;font-size:108px;line-height:1;color:#A31D2B}
@@ -39,9 +42,17 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
   </div>
 
   <div class="arch">
-    <img src="spin/screen-1-still.jpg" alt="">
-    <video id="v" muted autoplay loop playsinline preload="auto"></video>
-    <div class="stk" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
+    <img src="slides/kashta-cone.jpg?v=1" alt="">
+    <img src="slides/cone-2.jpg?v=1" alt="">
+    <img src="slides/cone-3.jpg?v=1" alt="">
+    <img src="slides/cone-4.jpg?v=1" alt="">
+    <img src="slides/cones.jpg?v=1" alt="">
+    <img src="slides/kashta-cup.jpg?v=1" alt="">
+    <img src="slides/tub-1.jpg?v=1" alt="">
+    <img src="slides/tub-2.jpg?v=1" alt="">
+    <img src="slides/tub-3.jpg?v=1" alt="">
+    <img src="slides/tub-4.jpg?v=1" alt="">
+    <div class="stk on" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
     <div class="stk" id="k25"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>500mL</span><b>$25</b></div>
   </div>
 
@@ -49,12 +60,21 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 </div>
 <script>
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),s=document.getElementById("s");s.style.transform="scale("+k+")";s.style.left=(innerWidth-1920*k)/2+"px";s.style.top=(innerHeight-1080*k)/2+"px"}addEventListener("resize",fit);fit();
-// The take-away tub is on screen between these seconds of the video; the rest of the time it is a cone or a cup.
-var TUB=[29.45,37.95],v=document.getElementById("v"),now=-1;
-function on(id,y){var e=document.getElementById(id);e.className=e.className.replace(" on","")+(y?" on":"")}
-// While the video is buffering or can't play, leave the sticker as it is so it never flickers.
-function tick(){var k=now;if(v.readyState>=2&&!v.seeking&&!v.error)k=v.currentTime>=TUB[0]&&v.currentTime<TUB[1]?1:0;else if(now<0||v.error)k=0;if(k===now)return;now=k;on("k10",!k);on("k25",k)}
-v.muted=true;v.onerror=function(){v.style.display="none"};v.src="spin/screen-1-spin.mp4?v=5";
-setInterval(function(){tick();if(v.paused&&!v.error){var p=v.play();if(p&&p.catch)p.catch(function(){})}},80);
-setTimeout(function(){location.reload()},600000);
+// Seconds each photo stays up, in the same order as the photos above. No video: only soft fades, so the TV keeps up.
+var HOLD=[3.4,3.4,3.4,3.4,6,4.5,1.7,1.7,1.7,3.2],TUB=6; // photos from number TUB on are the take-away tub ($25 sticker)
+var im=[].slice.call(document.querySelectorAll(".arch img")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),cur=0,born=Date.now();
+im[0].className="under";
+function show(n){
+  var old=cur,quick=n>TUB;cur=n;
+  im.forEach(function(e,i){e.className=i===old?"under":""});
+  void im[n].offsetWidth;                       // start the fade from invisible
+  im[n].className="top"+(quick?" quick":"");
+  k10.className="stk"+(n<TUB?" on":"");k25.className="stk"+(n<TUB?"":" on");
+}
+function next(){
+  if(cur===im.length-1&&Date.now()-born>600000){location.reload();return} // pick up changes every 10 minutes, at the end of a loop
+  show((cur+1)%im.length);setTimeout(next,HOLD[cur]*1000);
+}
+// Wait until every photo is ready before the first change.
+Promise.all(im.map(function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){setTimeout(next,HOLD[0]*1000)});
 </script></body></html>
