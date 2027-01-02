@@ -9,12 +9,12 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 .stage p{margin:0;white-space:nowrap}
 .frame{position:absolute;left:30px;top:30px;width:1856px;height:1016px;border:2px solid var(--gold);background:var(--bg)}
 .menu{position:absolute;left:86px;top:90px;width:724px;height:824px;display:flex;flex-direction:column;justify-content:center}
-.head{font-weight:700;font-size:54px;line-height:1.1;color:var(--milk);text-transform:uppercase;margin-bottom:96px!important}
+.head{font-weight:700;font-size:54px;line-height:1.1;color:var(--milk);text-transform:uppercase;margin-bottom:64px!important}
 .row{display:flex;justify-content:space-between;align-items:baseline}
 .name{font-size:62px;line-height:1.1;color:var(--milk)}
 .price{font-weight:700;font-size:78px;line-height:1.1;color:var(--kick)}
 .sub{font-weight:700;font-size:38px;line-height:1.2;color:var(--kick);margin-top:10px!important}
-.rule{height:8px;background:#89402B;margin:30px 0 64px}
+.rule{height:8px;background:#89402B;margin:22px 0 40px}
 .rule:last-child{margin-bottom:0}
 
 /* Products are small cut-outs over a still picture of the arch.
@@ -35,6 +35,9 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 .stk svg{position:absolute;inset:0;width:270px;height:270px;overflow:visible}
 .stk path{fill:#F2DAAC}.stk circle{fill:none;stroke:#A31D2B;stroke-width:2.5}
 .stk span{position:absolute;left:0;width:270px;top:58px;font-size:44px;line-height:1}.stk b{position:absolute;left:0;width:270px;top:99px;font-size:108px;line-height:1;color:#A31D2B}
+.meet{position:absolute;left:130px;top:54px;width:490px;text-align:center;font:400 66px/1.5 var(--display);color:#F2DAAC;opacity:0}.on .meet{opacity:1;animation:grow .8s ease-out both}.off .meet{animation:shrink .3s ease-in both}
+.lbl{position:absolute;top:756px;width:300px;text-align:center;font:700 36px/1.1 var(--body);color:#FDF7EA;opacity:0;text-shadow:0 2px 8px #30090F}.on .lbl{opacity:1}
+.s15{position:absolute;left:0;top:0;transform-origin:775px 66px;transform:translate(-40px,-30px) scale(.84)}
 .allergen{position:absolute;z-index:9;left:32px;top:938px;width:1856px;height:80px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 24px/1.2 var(--body);background:var(--bar);color:#F4E7CE;white-space:nowrap}
 </style></head><body>
 <script src="newyear-gate.js?v=1"></script><script>NYWALL.gate(1)</script>
@@ -45,6 +48,8 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
     <p class="head">Taste today’s flavours!</p>
     <div class="row"><p class="name">Cup or Cone</p><p class="price">$10</p></div>
     <p class="sub">Select up to 4 flavours</p><div class="rule"></div>
+    <div class="row"><p class="name">The Mous</p><p class="price">$15</p></div>
+    <p class="sub">Chocolate, Caramel or Strawberry</p><div class="rule"></div>
     <div class="row"><p class="name">Take-Away 500mL</p><p class="price">$25</p></div>
     <p class="sub">Select up to 4 flavours</p><div class="rule"></div>
   </div>
@@ -61,8 +66,10 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
     <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-2.webp" alt=""></div></div>
     <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-3.webp" alt=""></div></div>
     <div class="it"><div class="p" style="left:236px;top:465px;width:740px;height:359px;transform-origin:252px 307px;animation-delay:0.00s"><img style="transform-origin:252px 307px;animation-delay:-0.0s" src="pop/tub-4.webp" alt=""></div></div>
+    <div class="it"><div class="meet">Meet the<br>Mous</div><div class="p" style="left:45px;top:318px;width:262px;height:420px;transform-origin:114px 411px;animation-delay:0.15s"><img class=sway style="transform-origin:114px 411px;animation-delay:-0.0s" src="pop/mou-chocolate.webp" alt=""></div><p class="lbl" style="left:9px">Chocolate Mou</p><div class="p" style="left:359px;top:318px;width:262px;height:420px;transform-origin:114px 411px;animation-delay:0.30s"><img class=sway style="transform-origin:114px 411px;animation-delay:-0.5s" src="pop/mou-caramel.webp" alt=""></div><p class="lbl" style="left:323px">Caramel Mou</p><div class="p" style="left:673px;top:318px;width:262px;height:420px;transform-origin:114px 411px;animation-delay:0.45s"><img class=sway style="transform-origin:114px 411px;animation-delay:-1.0s" src="pop/mou-strawberry.webp" alt=""></div><p class="lbl" style="left:637px">Strawberry Mou</p></div>
     <div class="stk on" id="k10"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$10</b></div>
     <div class="stk" id="k25"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>500mL</span><b>$25</b></div>
+    <div class="s15"><div class="stk" id="k15"><svg viewBox="-100 -100 200 200"><path d="M98.0 0.0 L87.9 13.9 L93.2 30.3 L79.3 40.4 L79.3 57.6 L62.9 62.9 L57.6 79.3 L40.4 79.3 L30.3 93.2 L13.9 87.9 L0.0 98.0 L-13.9 87.9 L-30.3 93.2 L-40.4 79.3 L-57.6 79.3 L-62.9 62.9 L-79.3 57.6 L-79.3 40.4 L-93.2 30.3 L-87.9 13.9 L-98.0 0.0 L-87.9 -13.9 L-93.2 -30.3 L-79.3 -40.4 L-79.3 -57.6 L-62.9 -62.9 L-57.6 -79.3 L-40.4 -79.3 L-30.3 -93.2 L-13.9 -87.9 L-0.0 -98.0 L13.9 -87.9 L30.3 -93.2 L40.4 -79.3 L57.6 -79.3 L62.9 -62.9 L79.3 -57.6 L79.3 -40.4 L93.2 -30.3 L87.9 -13.9 Z" /><circle r="80"/></svg><span>Only</span><b>$15</b></div></div>
   </div>
 
   <div class="allergen">Our products may contain or come into contact with milk, eggs, tree nuts (incl. pistachio, almond), peanuts, gluten and soy. Please tell staff about any allergies before ordering.</div>
@@ -70,15 +77,15 @@ html,body{margin:0;height:100%;background:var(--outer);overflow:hidden;cursor:no
 <script>
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),s=document.getElementById("s");s.style.transform="scale("+k+")";s.style.left=(innerWidth-1920*k)/2+"px";s.style.top=(innerHeight-1080*k)/2+"px"}addEventListener("resize",fit);fit();
 // Seconds each product stays up, in the same order as above.
-var HOLD=[3.6,3.6,3.6,3.6,6.2,4.6,2.2,1.7,1.7,3.2],TUB=6; // items from number TUB on are the take-away tub ($25 sticker)
-var it=[].slice.call(document.querySelectorAll(".it")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),cur=0,born=Date.now();
+var HOLD=[3.6,3.6,3.6,3.6,6.2,4.6,2.2,1.7,1.7,3.2,8],TUB=6,MOU=10; // items from number TUB on are the take-away tub ($25 sticker)
+var it=[].slice.call(document.querySelectorAll(".it")),k10=document.getElementById("k10"),k25=document.getElementById("k25"),k15=document.getElementById("k15"),cur=0,born=Date.now();
 function next(){
   if(cur===it.length-1&&Date.now()-born>600000){location.reload();return} // pick up changes every 10 minutes, at the end of a loop
   var was=cur;cur=(cur+1)%it.length;setTimeout(next,HOLD[cur]*1000);
-  if(cur>TUB){it[was].className="it";it[cur].className="it cut";return} // the tub stays still, only the flavours change
+  if(cur>TUB&&cur<MOU){it[was].className="it";it[cur].className="it cut";return} // the tub stays still, only the flavours change
   it[was].className="it off";
   // the old one is gone before the new one grows, so two never overlap
-  setTimeout(function(){it[was].className="it";it[cur].className="it on";k10.className="stk"+(cur<TUB?" on":"");k25.className="stk"+(cur<TUB?"":" on")},300);
+  setTimeout(function(){it[was].className="it";it[cur].className="it on";k10.className="stk"+(cur<TUB?" on":"");k25.className="stk"+(cur>=TUB&&cur<MOU?" on":"");k15.className="stk"+(cur===MOU?" on":"")},300);
 }
 // Wait until every picture is ready before the first change.
 Promise.all([].map.call(document.images,function(e){return e.decode?e.decode().catch(function(){}):0})).then(function(){setTimeout(next,HOLD[0]*1000)});
